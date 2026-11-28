@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKERHUB_USER = 'dockerhub-creds'
+        DOCKERHUB_USER = 'mouhamedfekherouilhezi'
         IMAGE_NAME = "${DOCKERHUB_USER}/ouilhezimouhamedfekher-4fintech-gestiondesprojets"
     }
 
