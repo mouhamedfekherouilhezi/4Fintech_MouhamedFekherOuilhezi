@@ -47,16 +47,19 @@ pipeline {
             }
         }
 
-        stage('Docker Push') {
+                stage('Docker Push') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
                     sh 'echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin'
-                    sh "docker push ${IMAGE_NAME}:${BUILD_NUMBER}"
-                    sh "docker push ${IMAGE_NAME}:latest"
+                    retry(3) {
+                        sh "docker push ${IMAGE_NAME}:${BUILD_NUMBER}"
+                    }
+                    retry(3) {
+                        sh "docker push ${IMAGE_NAME}:latest"
+                    }
                 }
             }
         }
-    }
 
     post {
         always {
